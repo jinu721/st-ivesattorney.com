@@ -1,71 +1,85 @@
 import Link from "next/link";
-import { Scale } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { contact, navLinks, practiceGroups } from "@/lib/site-data";
+import { Logo } from "@/components/site/logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-gold/20 bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 md:grid-cols-4">
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <Scale className="size-4 text-gold" strokeWidth={1.6} />
-            <span className="font-heading text-base">St. Ives Attorneys</span>
+    <footer className="relative isolate overflow-hidden bg-black text-white">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-16 -bottom-40 -z-10 font-heading text-[34rem] leading-none font-bold text-white/[0.035] select-none"
+      >
+        &amp;
+      </span>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/10 py-14">
+          <div>
+            <Logo tone="light" />
+            <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-white/60">
+              Advocates &amp; Solicitors practicing at the Madras High Court, Chennai — representing
+              Corporates and High-Net-Worth Individuals across India.
+            </p>
           </div>
-          <p className="max-w-[28ch] text-sm text-ink-foreground/60">
-            Advocates &amp; Solicitors practicing at the Madras High Court,
-            Chennai.
-          </p>
         </div>
 
-        <div>
-          <h4 className="mb-3 font-mono text-xs tracking-[0.08em] text-ink-foreground/45 uppercase">
-            Firm
-          </h4>
-          <ul className="flex flex-col gap-2 text-sm text-ink-foreground/70">
-            <li><Link href="/about" className="hover:text-gold">About</Link></li>
-            <li><Link href="/people" className="hover:text-gold">Leadership</Link></li>
-            <li><Link href="/practice-areas" className="hover:text-gold">Practice Areas</Link></li>
-          </ul>
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h4 className="mb-5 font-sans text-base font-medium">The Firm</h4>
+            <ul className="flex flex-col gap-3 text-sm text-white/65">
+              <li><Link href="/" className="hover:text-white">Home</Link></li>
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-white">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-5 font-sans text-base font-medium">Our Expertise</h4>
+            <ul className="flex flex-col gap-3 text-sm text-white/65">
+              {practiceGroups.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/practice-areas#${g.slug}`} className="hover:text-white">{g.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h4 className="mb-5 font-sans text-base font-medium">Chennai Office</h4>
+            <ul className="flex flex-col gap-4 text-sm text-white/65">
+              <li className="flex gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
+                <span>{contact.addressLines.join(", ")}</span>
+              </li>
+              <li>
+                <a href={contact.phoneHref} className="flex gap-3 hover:text-white">
+                  <Phone className="mt-0.5 size-4 shrink-0 text-brand" /> {contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={contact.emailHref} className="flex gap-3 hover:text-white">
+                  <Mail className="mt-0.5 size-4 shrink-0 text-brand" /> {contact.email}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h4 className="mb-3 font-mono text-xs tracking-[0.08em] text-ink-foreground/45 uppercase">
-            Practice Areas
-          </h4>
-          <ul className="flex flex-col gap-2 text-sm text-ink-foreground/70">
-            <li><Link href="/practice-areas" className="hover:text-gold">Litigation</Link></li>
-            <li><Link href="/practice-areas" className="hover:text-gold">NRI Services</Link></li>
-            <li><Link href="/practice-areas" className="hover:text-gold">Corporate Advisory</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="mb-3 font-mono text-xs tracking-[0.08em] text-ink-foreground/45 uppercase">
-            Contact
-          </h4>
-          <ul className="flex flex-col gap-2 text-sm text-ink-foreground/70">
-            <li><Link href="/contact" className="hover:text-gold">Contact Us</Link></li>
-            <li>A2701, Seawood, Hiranandani, Egattur</li>
-            <li>Chennai 600130, Tamil Nadu, India</li>
-            <li><a href="tel:+918939065061" className="hover:text-gold">+91 8939 065061</a></li>
-            <li><a href="mailto:rajms27@outlook.com" className="hover:text-gold">rajms27@outlook.com</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
-        <p className="border-t border-ink-foreground/10 pt-5 text-xs text-ink-foreground/45">
-          As per the rules of the Bar Council of India, advocates are not
-          permitted to advertise or solicit work. This website is intended
-          solely for providing information and is not an advertisement or
-          solicitation. Nothing on this site is legal advice, and no
-          lawyer-client relationship is created by accessing it or by
-          submitting an enquiry.
+        <p className="border-t border-white/10 py-8 text-xs leading-relaxed text-white/45">
+          As per the rules of the Bar Council of India, advocates are not permitted to advertise or
+          solicit work. This website is intended solely for providing information and is not an
+          advertisement or solicitation. Nothing on this site is legal advice, and no advocate-client
+          relationship is created by accessing it or by submitting an enquiry.
         </p>
-      </div>
 
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-ink-foreground/10 px-4 py-5 text-xs text-ink-foreground/45 sm:px-6">
-        <span>© 2026 St. Ives Attorneys &amp; Solicitors</span>
-        <span>Chennai, Tamil Nadu, India</span>
+        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 py-6 text-xs tracking-wide text-white/50 uppercase">
+          <span>© {new Date().getFullYear()} St. Ives Attorneys &amp; Solicitors</span>
+          <span>Chennai · Tamil Nadu · India</span>
+        </div>
       </div>
     </footer>
   );

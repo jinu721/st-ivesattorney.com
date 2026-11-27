@@ -1,97 +1,86 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactModal } from "@/components/site/contact-modal";
+import { allPractices } from "@/lib/site-data";
 
 const stats = [
-  { value: "30+", label: "Years combined experience" },
-  { value: "3", label: "Core practice groups" },
+  { value: "30+", label: "Years of Experience" },
+  { value: `${allPractices.length}`, label: "Areas of Practice" },
 ];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink text-ink-foreground">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 82% 25%, color-mix(in oklch, var(--primary), transparent 78%), transparent), radial-gradient(40% 40% at 100% 90%, color-mix(in oklch, var(--gold), transparent 85%), transparent)",
-        }}
+    <section className="relative isolate grid min-h-[100svh] content-end overflow-hidden bg-ink text-white">
+      <Image
+        src="/images/hero-office.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 scale-105 animate-[hero-zoom_18s_ease-out_forwards] object-cover"
       />
-      <div className="relative mx-auto grid max-w-6xl gap-16 px-4 py-20 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-28">
-        <div>
-          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-gold uppercase">
-            <span className="h-px w-6 bg-gold" />
-            Advocates at Madras High Court
-          </div>
-          <h1 className="text-[2.6rem] leading-[1.05] sm:text-6xl md:text-[3.75rem]">
-            Result-oriented
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/60 to-black/20" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/30 via-25% to-transparent" />
+
+      <div className="mx-auto w-full max-w-7xl px-4 pt-36 pb-14 sm:px-8 sm:pb-16">
+          <p className="mb-6 animate-in fade-in slide-in-from-bottom-3 font-heading text-xl text-white/85 italic duration-700 sm:text-2xl">
+            &ldquo;Fear not, I will help you and uphold you with justice.&rdquo;
+            <span className="ml-2 not-italic text-brand">— Isaiah 41:10</span>
+          </p>
+          <h1 className="animate-in fade-in slide-in-from-bottom-4 text-[3.2rem] leading-[1.02] tracking-[-0.025em] duration-1000 sm:text-7xl lg:text-[6.5rem]">
+            Principled Counsel.
             <br />
-            advocacy, built on
-            <br />
-            integrity.
+            Resolute Advocacy.
           </h1>
-          <p className="mt-6 max-w-[44ch] text-base text-ink-foreground/65 sm:text-lg">
-            St. Ives Attorneys &amp; Solicitors represents Corporates and
-            High-Net-Worth Individuals across Civil, Criminal, Corporate, Tax
-            and Family Law — from Trial Courts and specialized Tribunals to
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+        <div>
+          <p className="max-w-[56ch] animate-in fade-in slide-in-from-bottom-4 text-base leading-relaxed text-white/85 delay-150 duration-1000 fill-mode-both sm:text-lg">
+            <strong className="font-semibold text-white">St. Ives Attorneys &amp; Solicitors</strong> is
+            a distinguished team of advocates practicing at the Madras High Court — representing
+            Corporates and High-Net-Worth Individuals from Trial Courts and specialized Tribunals to
             the Supreme Court of India.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button size="lg" className="shadow-[0_8px_30px_-10px_var(--primary)]" asChild>
-              <Link href="/practice-areas">
-                View Practice Areas
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <ContactModal
-              trigger={
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-ink-foreground/20 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"
-                >
-                  Talk to Our Team
-                </Button>
-              }
-            />
-          </div>
-          <dl className="mt-14 flex gap-8 sm:gap-12">
-            {stats.map((stat, i) => (
+
+          <dl className="mt-10 flex animate-in fade-in gap-0 delay-300 duration-1000 fill-mode-both">
+            {stats.map((s, i) => (
               <div
-                key={stat.label}
-                className={
-                  i === 0
-                    ? "pl-0"
-                    : "border-l border-ink-foreground/15 pl-8 sm:pl-12"
-                }
+                key={s.label}
+                className={i === 0 ? "border-t border-white/30 pt-4 pr-10" : "mt-8 border-t border-white/30 pt-4 pr-10 pl-6 sm:pl-10"}
               >
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-mono text-3xl tabular-nums text-gold">
-                  {stat.value}
-                </dd>
-                <dd className="mt-1 text-xs text-ink-foreground/55">
-                  {stat.label}
-                </dd>
+                <dd className="font-heading text-6xl leading-none font-medium sm:text-7xl">{s.value}</dd>
+                <dt className="mt-2 text-sm text-white/70">{s.label}</dt>
               </div>
             ))}
           </dl>
         </div>
-        <div className="relative mx-auto aspect-[3/4] w-full max-w-[320px] overflow-hidden rounded-2xl ring-1 ring-ink-foreground/10 drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)] md:max-w-none">
-          <Image
-            src="/images/hero-office.jpg"
-            alt="Glass and steel office building facade at dusk"
-            fill
-            sizes="(min-width: 768px) 40vw, 320px"
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-transparent" />
-          <div className="absolute inset-0 ring-1 ring-inset ring-ink-foreground/10" />
-          <p className="absolute right-3 bottom-3 font-mono text-[0.6rem] tracking-wide text-ink-foreground/40">
-            Photo: Haberdoedas / Unsplash
+
+        <div className="animate-in fade-in slide-in-from-bottom-6 bg-white p-7 text-ink delay-500 duration-1000 fill-mode-both sm:p-9 lg:justify-self-end">
+          <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            Advocates · Madras High Court
           </p>
+          <p className="mt-3 font-heading text-[2rem] leading-tight font-semibold sm:text-[2.25rem]">
+            Result-oriented advocacy,
+            <br /> built on integrity.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button asChild>
+              <Link href="/practice-areas">
+                Our Expertise
+                <ArrowUpRight />
+              </Link>
+            </Button>
+            <ContactModal
+              trigger={
+                <Button variant="outline">
+                  Speak With Us
+                  <ArrowUpRight />
+                </Button>
+              }
+            />
+          </div>
+        </div>
         </div>
       </div>
     </section>

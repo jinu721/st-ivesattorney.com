@@ -11,10 +11,10 @@ export default function Home() {
     <>
       <Hero />
       <AboutSection compact />
-      <PracticeAreas viewAllHref="/practice-areas" />
-      <LeadershipSection compact viewAllHref="/people" />
-      <QuoteSection />
+      <PracticeAreas />
+      <LeadershipSection />
       <RecognitionSection />
+      <QuoteSection />
       <CtaBand />
     </>
   );
