@@ -22,10 +22,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "St. Ives Attorneys & Solicitors | Advocates, Madras High Court";
+const siteDescription =
+  "St. Ives Attorneys & Solicitors — advocates practicing at the Madras High Court, representing Corporates and High-Net-Worth Individuals in Civil, Criminal, Corporate, Tax and Family Law.";
+
 export const metadata: Metadata = {
-  title: "St. Ives Attorneys & Solicitors | Advocates, Madras High Court",
-  description:
-    "St. Ives Attorneys & Solicitors — advocates practicing at the Madras High Court, representing Corporates and High-Net-Worth Individuals in Civil, Criminal, Corporate, Tax and Family Law.",
+  metadataBase: new URL("https://stives.glifz.site"),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: "St. Ives Attorneys & Solicitors",
+    description: siteDescription,
+    url: "/",
+    siteName: "St. Ives Attorneys & Solicitors",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "St. Ives Attorneys & Solicitors — Advocates, Madras High Court",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "St. Ives Attorneys & Solicitors",
+    description: siteDescription,
+    images: ["/images/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
