@@ -1,93 +1,79 @@
+import Image from "next/image";
 import Link from "next/link";
-import { CircleCheck, ArrowRight } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { leadership } from "@/lib/site-data";
+import { Reveal } from "@/components/site/reveal";
+import { SectionHeading } from "@/components/site/section-heading";
 
-export function LeadershipSection({
-  compact = false,
-  viewAllHref,
-}: {
-  compact?: boolean;
-  viewAllHref?: string;
-} = {}) {
+export function PortraitCard({ className = "" }: { className?: string }) {
   return (
-    <section className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-primary uppercase">
-              <span className="h-px w-5 bg-primary" />
-              Leadership
-            </div>
-            <h2 className="text-3xl sm:text-4xl">
-              Led from the front, every matter.
-            </h2>
-          </div>
-          {viewAllHref && (
-            <Button variant="outline" asChild>
-              <Link href={viewAllHref}>
-                Full Profile
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          )}
-        </div>
+    <div className={`group relative aspect-[359/388] w-full overflow-hidden bg-secondary ${className}`}>
+      <Image
+        src={leadership.photo}
+        alt={`Portrait of ${leadership.name}`}
+        fill
+        sizes="(min-width: 1024px) 380px, 90vw"
+        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 pt-20 text-white">
+        <p className="font-heading text-[1.75rem] leading-tight font-semibold">{leadership.name}</p>
+        <p className="mt-1 text-sm text-white/80">{leadership.role}</p>
+      </div>
+    </div>
+  );
+}
 
-        <div className="grid gap-10 rounded-xl border border-border/60 bg-card p-6 shadow-[0_1px_2px_rgba(16,21,31,0.04)] sm:p-8 md:grid-cols-[0.7fr_1.3fr]">
-          <div>
-            <Avatar className="size-20 ring-1 ring-border">
-              <AvatarFallback className="bg-accent font-mono text-lg font-semibold text-accent-foreground">
-                {leadership.initials}
-              </AvatarFallback>
-            </Avatar>
-            <h3 className="mt-5 font-heading text-xl">{leadership.name}</h3>
-            <p className="text-sm text-muted-foreground">{leadership.role}</p>
-            <p className="mt-2 font-mono text-[0.65rem] tracking-[0.06em] text-primary/80 uppercase">
-              {leadership.focus}
+/** Home-page teaser for the managing partner. */
+export function LeadershipSection() {
+  return (
+    <section className="bg-paper py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionHeading
+          eyebrow="Leadership"
+          title="Meet Our Managing Partner"
+          action={{ href: "/people", label: "Full Profile" }}
+        />
+
+        <div className="grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
+          <Reveal>
+            <PortraitCard />
+          </Reveal>
+
+          <Reveal delay={120} className="flex flex-col">
+            <p className="font-heading text-[1.75rem] leading-snug font-medium sm:text-[2.2rem]">
+              Over 30 years across military service, global corporate finance and legal practice —
+              brought to every matter, from Trial Court to the Supreme Court of India.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <p className="mt-6 max-w-[64ch] leading-relaxed text-muted-foreground">
+              {leadership.bio[1]}
+            </p>
+
+            <dl className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-3">
+              {leadership.highlights.map((h) => (
+                <div key={h.label} className="bg-paper p-6">
+                  <dd className="font-heading text-4xl font-semibold text-brand">{h.value}</dd>
+                  <dt className="mt-2 text-sm leading-snug text-muted-foreground">{h.label}</dt>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 flex flex-wrap gap-2">
               {leadership.credentials.map((c) => (
-                <span
-                  key={c}
-                  className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.68rem] text-muted-foreground"
-                >
+                <span key={c} className="border border-border bg-white px-3 py-1.5 text-xs tracking-wide">
                   {c}
                 </span>
               ))}
             </div>
-          </div>
 
-          <div>
-            {leadership.bio.slice(0, compact ? 1 : undefined).map((para, i) => (
-              <p
-                key={i}
-                className={
-                  i === 0
-                    ? "text-base text-foreground/80"
-                    : "mt-4 text-sm text-muted-foreground"
-                }
-              >
-                {para}
-              </p>
-            ))}
-            {!compact && (
-              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                {leadership.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-2.5 text-sm text-muted-foreground"
-                  >
-                    <CircleCheck
-                      className="mt-0.5 size-4 shrink-0 text-primary"
-                      strokeWidth={1.8}
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+            <div className="mt-10">
+              <Button asChild variant="outline">
+                <Link href="/people">
+                  Read Full Profile <ArrowUpRight />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

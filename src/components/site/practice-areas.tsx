@@ -1,81 +1,66 @@
-import { Scale, Globe2, Building2, ArrowRight, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { practiceGroups, type PracticeGroup } from "@/lib/site-data";
+import { ArrowUpRight } from "lucide-react";
+import { allPractices } from "@/lib/site-data";
+import { PracticeIcon } from "@/components/site/practice-icon";
+import { Reveal } from "@/components/site/reveal";
+import { SectionHeading } from "@/components/site/section-heading";
 
-const icons: Record<PracticeGroup["icon"], LucideIcon> = {
-  litigation: Scale,
-  nri: Globe2,
-  advisory: Building2,
-};
-
-export function PracticeAreas({
-  limit,
-  viewAllHref,
-}: {
-  limit?: number;
-  viewAllHref?: string;
-} = {}) {
-  const groups = limit ? practiceGroups.slice(0, limit) : practiceGroups;
-
+/**
+ * Home-page expertise grid: dark tiles with a serif title that swap to a
+ * short summary and "Read More" on hover (always shown on touch screens).
+ */
+export function PracticeAreas() {
   return (
-    <section className="bg-secondary py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-primary uppercase">
-              <span className="h-px w-5 bg-primary" />
-              Practice Areas
-            </div>
-            <h2 className="max-w-[20ch] text-3xl sm:text-4xl">
-              Three practice groups, one disciplined approach.
-            </h2>
-          </div>
-          {viewAllHref ? (
-            <Button variant="outline" className="bg-background" asChild>
-              <Link href={viewAllHref}>
-                View All Practice Areas
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          ) : (
-            <p className="max-w-[38ch] text-sm text-muted-foreground">
-              From Trial Courts and specialized Tribunals to the Supreme
-              Court of India — litigation, NRI matters and corporate
-              advisory under one roof.
-            </p>
-          )}
-        </div>
+    <section className="py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionHeading
+          eyebrow="What we do"
+          title="Expertise"
+          intro="Litigation, NRI and cross-border matters, and corporate advisory — combining courtroom experience with a disciplined, solution-based approach."
+        />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((group) => {
-            const Icon = icons[group.icon];
-            return (
-              <div
-                key={group.title}
-                className="group rounded-xl border border-border/50 bg-card p-6 shadow-[0_1px_2px_rgba(16,21,31,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_18px_40px_-20px_rgba(16,21,31,0.35)]"
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {allPractices.map((p, i) => (
+            <Reveal key={p.slug} delay={(i % 4) * 90}>
+              <Link
+                href={`/practice-areas#${p.slug}`}
+                className="group relative flex aspect-[4/3] flex-col justify-between overflow-hidden bg-ink p-6 text-white sm:aspect-square"
               >
-                <div className="mb-5 flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="size-5" strokeWidth={1.6} />
+                {/* texture + glow */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background:
+                      "radial-gradient(120% 80% at 100% 0%, color-mix(in oklch, var(--brand), transparent 82%), transparent 60%), repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 14px)",
+                  }}
+                />
+                <PracticeIcon
+                  name={p.icon}
+                  aria-hidden
+                  className="absolute -right-6 -bottom-6 size-44 text-white/[0.06] transition-all duration-700 group-hover:-translate-y-2 group-hover:text-brand/20"
+                />
+
+                <div className="relative flex items-center justify-between text-xs tracking-[0.18em] text-white/50 uppercase">
+                  <span>{p.group}</span>
+                  <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <h3 className="font-heading text-lg">{group.title}</h3>
-                <ul className="mt-4 flex flex-col">
-                  {group.items.map((item, i) => (
-                    <li
-                      key={item}
-                      className={
-                        i === 0
-                          ? "py-2 text-sm text-muted-foreground"
-                          : "border-t border-border/70 py-2 text-sm text-muted-foreground"
-                      }
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+
+                <div className="relative">
+                  <h3 className="font-heading text-[1.75rem] leading-tight sm:text-[2rem]">{p.title}</h3>
+                  <div className="grid transition-[grid-template-rows] duration-500 ease-out [grid-template-rows:1fr] lg:[grid-template-rows:0fr] lg:group-hover:[grid-template-rows:1fr] lg:group-focus-visible:[grid-template-rows:1fr]">
+                    <div className="overflow-hidden">
+                      <p className="mt-3 text-sm leading-relaxed text-white/75">{p.summary}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
+                        Read More <ArrowUpRight className="size-3.5 text-brand" />
+                      </span>
+                    </div>
+                  </div>
+                  <span className="mt-5 block h-px w-10 bg-brand transition-all duration-500 group-hover:w-full" />
+                </div>
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
