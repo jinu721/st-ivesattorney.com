@@ -1,81 +1,103 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, ChevronRight, Mail, MapPin, Phone, Scale } from "lucide-react";
 import { contact, navLinks, practiceGroups } from "@/lib/site-data";
 import { Logo } from "@/components/site/logo";
-import { AmpersandMark } from "@/components/site/ampersand-mark";
+import { Container, TextLink } from "@/components/site/ui";
 
 export function Footer() {
-  return (
-    <footer className="relative isolate overflow-hidden bg-black text-white">
-      <AmpersandMark className="pointer-events-none absolute -right-10 -bottom-24 -z-10 h-[28rem] w-auto text-white/[0.035]" />
+  const strip = [
+    { icon: Phone, title: "Call us", body: contact.phoneDisplay, href: contact.phoneHref },
+    { icon: Mail, title: "Email us", body: contact.email, href: contact.emailHref },
+    { icon: MapPin, title: "Visit our office", body: "Egattur, Chennai 600130", href: "/contact" },
+    { icon: Scale, title: "About the firm", body: "Advocates, Madras High Court", href: "/about" },
+  ];
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/10 py-14">
+  return (
+    <footer className="mt-auto">
+      {/* Back to top + link columns */}
+      <Container>
+        <a href="#top" className="mt-12 inline-flex items-center gap-1.5 text-sm hover:underline">
+          Back to top <ArrowUp className="size-3.5" />
+        </a>
+        <div className="mt-6 grid gap-10 border-t border-line py-10 md:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div>
-            <Logo tone="light" />
-            <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-white/60">
+            <Logo />
+            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-subtle">
               Advocates &amp; Solicitors practicing at the Madras High Court, Chennai — representing
               Corporates and High-Net-Worth Individuals across India.
             </p>
           </div>
-        </div>
-
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h4 className="mb-5 font-sans text-base font-medium">The Firm</h4>
-            <ul className="flex flex-col gap-3 text-sm text-white/65">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
+            <h3 className="text-[1.15rem]">The Firm</h3>
+            <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+              <li><TextLink href="/">Home</TextLink></li>
               {navLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white">{l.label}</Link>
-                </li>
+                <li key={l.href}><TextLink href={l.href}>{l.label}</TextLink></li>
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="mb-5 font-sans text-base font-medium">Our Expertise</h4>
-            <ul className="flex flex-col gap-3 text-sm text-white/65">
+            <h3 className="text-[1.15rem]">Our Expertise</h3>
+            <ul className="mt-4 space-y-2.5 text-[0.95rem]">
               {practiceGroups.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/practice-areas#${g.slug}`} className="hover:text-white">{g.title}</Link>
-                </li>
+                <li key={g.slug}><TextLink href={`/practice-areas#${g.slug}`}>{g.title}</TextLink></li>
               ))}
             </ul>
           </div>
-
-          <div className="lg:col-span-2">
-            <h4 className="mb-5 font-sans text-base font-medium">Chennai Office</h4>
-            <ul className="flex flex-col gap-4 text-sm text-white/65">
-              <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
-                <span>{contact.addressLines.join(", ")}</span>
-              </li>
-              <li>
-                <a href={contact.phoneHref} className="flex gap-3 hover:text-white">
-                  <Phone className="mt-0.5 size-4 shrink-0 text-brand" /> {contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={contact.emailHref} className="flex gap-3 hover:text-white">
-                  <Mail className="mt-0.5 size-4 shrink-0 text-brand" /> {contact.email}
-                </a>
-              </li>
-            </ul>
+          <div>
+            <h3 className="text-[1.15rem]">Chennai Office</h3>
+            <address className="mt-4 text-[0.95rem] leading-relaxed not-italic">
+              {contact.addressLines.map((l) => (
+                <span key={l} className="block">{l}</span>
+              ))}
+            </address>
           </div>
         </div>
+      </Container>
 
-        <p className="border-t border-white/10 py-8 text-xs leading-relaxed text-white/45">
-          As per the rules of the Bar Council of India, advocates are not permitted to advertise or
-          solicit work. This website is intended solely for providing information and is not an
-          advertisement or solicitation. Nothing on this site is legal advice, and no advocate-client
-          relationship is created by accessing it or by submitting an enquiry.
-        </p>
+      {/* Contact strip */}
+      <div className="bg-charcoal text-white">
+        <Container className="grid gap-px py-7 md:grid-cols-4">
+          {strip.map((c) => (
+            <a
+              key={c.title}
+              href={c.href}
+              className="group flex gap-3 border-white/20 py-3 md:border-l md:px-6 md:first:border-0 md:first:pl-0"
+            >
+              <c.icon className="mt-0.5 size-5 shrink-0 text-white/80" strokeWidth={1.5} />
+              <span>
+                <span className="block font-medium">{c.title}</span>
+                <span className="mt-1 inline-flex items-center gap-1 text-sm break-all text-white/80 group-hover:underline">
+                  {c.body} <ChevronRight className="size-3.5 shrink-0" />
+                </span>
+              </span>
+            </a>
+          ))}
+        </Container>
+      </div>
 
-        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 py-6 text-xs tracking-wide text-white/50 uppercase">
-          <span>© {new Date().getFullYear()} St. Ives Attorneys &amp; Solicitors</span>
-          <span>Chennai · Tamil Nadu · India</span>
-        </div>
+      {/* Legal bar */}
+      <div className="bg-ink text-[0.8rem] text-white/80">
+        <Container className="py-6">
+          <p className="leading-relaxed text-white/65">
+            As per the rules of the Bar Council of India, advocates are not permitted to advertise or
+            solicit work. This website is intended solely for providing information and is not an
+            advertisement or solicitation. Nothing on this site is legal advice, and no
+            advocate-client relationship is created by accessing it or by submitting an enquiry.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5">
+            <nav className="flex flex-wrap gap-x-4 gap-y-2">
+              {navLinks.map((l) => (
+                <Link key={l.href} href={l.href} className="hover:text-white hover:underline">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <span>
+              © {new Date().getFullYear()} St. Ives Attorneys &amp; Solicitors · Chennai, Tamil Nadu, India
+            </span>
+          </div>
+        </Container>
       </div>
     </footer>
   );

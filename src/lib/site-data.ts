@@ -1,8 +1,8 @@
 export const navLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/practice-areas", label: "Expertise" },
-  { href: "/people", label: "Leadership" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/about", label: "About Us", sub: "Who we are" },
+  { href: "/practice-areas", label: "Expertise", sub: "Litigation, NRI & advisory" },
+  { href: "/people", label: "Leadership", sub: "Managing Partner" },
+  { href: "/contact", label: "Contact Us", sub: "Chennai office" },
 ] as const;
 
 export const contact = {

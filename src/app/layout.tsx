@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Geist_Mono, Manrope, Tinos } from "next/font/google";
+import { Geist_Mono, Hanken_Grotesk, Tinos } from "next/font/google";
 import { DisclaimerGate } from "@/components/site/disclaimer-gate";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
-import { HideOn } from "@/components/site/hide-on";
 import "./globals.css";
 
-const manrope = Manrope({
+// Hanken Grotesk: a calm, neutral grotesque used for all headings and text.
+const hanken = Hanken_Grotesk({
   variable: "--typeface-body",
   subsets: ["latin"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--typeface-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600"],
 });
 
 // Logo wordmark: Tinos is a free Times New Roman clone, matching the firm's deck.
@@ -72,17 +66,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${cormorant.variable} ${tinos.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${hanken.variable} ${tinos.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <DisclaimerGate />
-        <HideOn prefixes={["/preview-v2"]}>
-          <Header />
-        </HideOn>
+        <Header />
         <main className="flex-1">{children}</main>
-        <HideOn prefixes={["/preview-v2"]}>
-          <Footer />
-        </HideOn>
+        <Footer />
       </body>
     </html>
   );

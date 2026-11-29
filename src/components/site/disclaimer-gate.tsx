@@ -79,11 +79,11 @@ export function DisclaimerGate() {
         ) : (
           <>
             <div className="flex-1 overflow-y-auto p-7 pb-2 sm:p-9 sm:pb-3">
-              <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-primary uppercase">
-                <span className="h-px w-5 bg-primary" />
+              <div className="mb-3 flex items-center gap-3 text-sm text-subtle">
+                <span className="h-5 w-1 bg-brand" />
                 Disclaimer
               </div>
-              <AlertDialogTitle className="text-xl sm:text-2xl">
+              <AlertDialogTitle className="text-2xl font-normal sm:text-[1.75rem]">
                 Before you continue
               </AlertDialogTitle>
               <AlertDialogDescription className="mt-3 text-left text-base">
@@ -97,7 +97,7 @@ export function DisclaimerGate() {
                 {acknowledgments.map((item) => (
                   <li key={item} className="flex gap-3 text-sm text-muted-foreground">
                     <CircleCheck
-                      className="mt-0.5 size-4 shrink-0 text-primary"
+                      className="mt-0.5 size-4 shrink-0 text-brand"
                       strokeWidth={1.8}
                     />
                     <span>{item}</span>
@@ -111,7 +111,7 @@ export function DisclaimerGate() {
               </p>
             </div>
 
-            <div className="flex flex-col-reverse gap-2 border-t border-border bg-muted/40 p-5 sm:flex-row sm:justify-end sm:p-6">
+            <div className="flex flex-col-reverse gap-2 border-t border-line bg-milk p-5 sm:flex-row sm:justify-end sm:p-6">
               <Button variant="outline" onClick={() => setDeclined(true)}>
                 I Decline
               </Button>

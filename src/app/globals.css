@@ -9,11 +9,16 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--typeface-body);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--typeface-display);
+  --font-heading: var(--typeface-body);
   --font-logo: var(--typeface-logo);
-  --color-gold: var(--gold);
   --color-brand: var(--brand);
-  --color-paper: var(--paper);
+  --color-brand-hover: var(--brand-hover);
+  --color-royal: var(--royal);
+  --color-milk: var(--milk);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-subtle: var(--subtle);
+  --color-charcoal: var(--charcoal);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-ring: var(--ring);
@@ -32,44 +37,50 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
 }
 
 /*
-  St. Ives palette — taken from the firm's own deck:
-  a signature red ampersand, black serif type, white paper.
+  St. Ives — calm "private banking" style (approved Preview 2):
+  milky-white page, white cards with thin grey borders, soft charcoal text,
+  red used only for actions, and a royal-red logo mark.
 */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.17 0.004 30);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0.004 30);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0.004 30);
-  --brand: oklch(0.55 0.215 27);
-  --primary: oklch(0.17 0.004 30);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.966 0.004 70);
-  --secondary-foreground: oklch(0.17 0.004 30);
-  --muted: oklch(0.966 0.004 70);
-  --muted-foreground: oklch(0.47 0.006 50);
-  --accent: oklch(0.955 0.02 27);
-  --accent-foreground: oklch(0.45 0.18 27);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.005 60);
-  --input: oklch(0.86 0.005 60);
-  --ring: oklch(0.55 0.215 27);
-  --radius: 0.375rem;
-  --paper: oklch(0.975 0.004 70);
-  --gold: oklch(0.68 0.19 27);
-  --ink: oklch(0.13 0.004 30);
-  --ink-foreground: oklch(0.98 0 0);
+  --milk: #faf8f3; /* page background: milky white */
+  --background: var(--milk);
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: #333333;
+  --popover: #ffffff;
+  --popover-foreground: #333333;
+  --royal: #d70101; /* logo mark: exact red sampled from the client's artwork */
+  --brand: #d01c1f; /* actions: buttons, chevrons, accents */
+  --brand-hover: #a8141a;
+  --primary: #d01c1f;
+  --primary-foreground: #ffffff;
+  --secondary: #efece6;
+  --secondary-foreground: #333333;
+  --muted: #efece6;
+  --muted-foreground: #6b6b6b;
+  --subtle: #767676;
+  --accent: #efece6;
+  --accent-foreground: #333333;
+  --destructive: #c8102e;
+  --panel: #efece6; /* soft warm-grey bands */
+  --line: #d7d8d6; /* card borders */
+  --border: #d7d8d6;
+  --input: #8f8f8f;
+  --ring: #305a85;
+  --charcoal: #404040; /* footer contact strip */
+  --ink: #000000; /* utility bar and legal bar */
+  --ink-foreground: #ffffff;
+  --radius: 0px;
 }
 
 @layer base {
@@ -82,54 +93,28 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "lnum";
   }
   h1,
   h2,
   h3,
   h4 {
     @apply font-heading;
-    font-weight: 600;
+    font-weight: 400;
+    letter-spacing: 0;
     text-wrap: balance;
-    letter-spacing: -0.005em;
-  }
-  /* Cormorant defaults to old-style figures; lining figures keep stats even. */
-  .font-heading,
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-variant-numeric: lining-nums;
   }
   ::selection {
-    background: color-mix(in oklch, var(--brand), transparent 75%);
+    background: color-mix(in srgb, var(--brand), transparent 80%);
   }
-}
-
-/* Scroll reveal — content is only hidden when motion is welcome. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
-  .reveal[data-visible="true"] {
-    opacity: 1;
-    transform: none;
-  }
-  html { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-@keyframes hero-zoom {
-  from { transform: scale(1.12); }
-  to { transform: scale(1.02); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-\[hero-zoom_18s_ease-out_forwards\] { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
 }

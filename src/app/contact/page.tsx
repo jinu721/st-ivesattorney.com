@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/site/page-hero";
+import { PageIntro } from "@/components/site/page-intro";
 import { ContactSection } from "@/components/site/contact-section";
 
 export const metadata: Metadata = {
@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero
+      <PageIntro
         crumb="Contact Us"
-        title="Get in Touch With Us"
+        title="Get in touch with us"
         intro="Speak with our team in complete confidence."
+        imagePosition="object-[50%_60%]"
       />
       <ContactSection />
     </>
