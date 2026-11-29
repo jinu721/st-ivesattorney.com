@@ -10,6 +10,7 @@
   --font-sans: var(--typeface-body);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--typeface-display);
+  --font-logo: var(--typeface-logo);
   --color-gold: var(--gold);
   --color-brand: var(--brand);
   --color-paper: var(--paper);

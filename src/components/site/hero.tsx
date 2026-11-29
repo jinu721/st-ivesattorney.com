@@ -47,7 +47,7 @@ export function Hero() {
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={i === 0 ? "border-t border-white/30 pt-4 pr-10" : "mt-8 border-t border-white/30 pt-4 pr-10 pl-6 sm:pl-10"}
+                className={i === 0 ? "border-t border-white/30 pt-4 pr-8 sm:pr-12" : "border-t border-white/30 pt-4 pl-8 sm:pl-12"}
               >
                 <dd className="font-heading text-6xl leading-none font-medium sm:text-7xl">{s.value}</dd>
                 <dt className="mt-2 text-sm text-white/70">{s.label}</dt>
@@ -57,12 +57,12 @@ export function Hero() {
         </div>
 
         <div className="animate-in fade-in slide-in-from-bottom-6 bg-white p-7 text-ink delay-500 duration-1000 fill-mode-both sm:p-9 lg:justify-self-end">
-          <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            Advocates · Madras High Court
-          </p>
-          <p className="mt-3 font-heading text-[2rem] leading-tight font-semibold sm:text-[2.25rem]">
+          <p className="font-heading text-[2rem] leading-tight font-semibold sm:text-[2.25rem]">
             Result-oriented advocacy,
             <br /> built on integrity.
+          </p>
+          <p className="mt-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            Advocates · Madras High Court
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild>

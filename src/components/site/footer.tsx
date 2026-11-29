@@ -2,16 +2,12 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { contact, navLinks, practiceGroups } from "@/lib/site-data";
 import { Logo } from "@/components/site/logo";
+import { AmpersandMark } from "@/components/site/ampersand-mark";
 
 export function Footer() {
   return (
     <footer className="relative isolate overflow-hidden bg-black text-white">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -bottom-40 -z-10 font-heading text-[34rem] leading-none font-bold text-white/[0.035] select-none"
-      >
-        &amp;
-      </span>
+      <AmpersandMark className="pointer-events-none absolute -right-10 -bottom-24 -z-10 h-[28rem] w-auto text-white/[0.035]" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/10 py-14">
